@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lista de Jogos - Estilo Steam</title>
+<style>
+  /* Reset básico */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #171a21;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #c6d4df;
+    padding: 20px;
+  }
+
+  header {
+    background-color: #1b2838;
+    padding: 15px 20px;
+    border-bottom: 3px solid #66c0f4;
+    margin-bottom: 30px;
+  }
+
+  header h1 {
+    color: #66c0f4;
+    font-weight: 700;
+    font-size: 28px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .search-box {
+    display: flex;
+    margin-bottom: 30px;
+  }
+
+  .search-box input[type="text"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+    background-color: #2a475e;
+    color: #c6d4df;
+  }
+
+  .search-box button {
+    background-color: #66c0f4;
+    border: none;
+    padding: 12px 20px;
+    font-weight: 700;
+    color: #171a21;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .search-box button:hover {
+    background-color: #4ea1e0;
+  }
+
+  .games-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap: 20px;
+  }
+
+  .game-item {
+    background-color: #2a475e;
+    border-radius: 6px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 0 10px rgb(0 0 0 / 0.6);
+    transition: background-color 0.2s ease;
+  }
+
+  .game-item:hover {
+    background-color: #3c5a7a;
+  }
+
+  .game-image {
+    width: 64px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background-color: #171a21;
+  }
+
+  .game-info {
+    flex: 1;
+  }
+
+  .game-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #c6d4df;
+    margin-bottom: 6px;
+  }
+
+  .game-hours {
+    font-size: 14px;
+    color: #8da1b9;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Minha Biblioteca Steam</h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <form class="search-box" onsubmit="buscarJogos(event)">
+      <input type="text" id="steamIdInput" placeholder="Digite seu SteamID64" required />
+      <button type="submit">Buscar</button>
+    </form>
+
+    <ul class="games-list" id="gamesList">
+      <!-- Jogos aparecerão aqui -->
+    </ul>
+  </div>
+
+<script>
+  async function buscarJogos(event) {
+    event.preventDefault();
+    const steamId = document.getElementById('steamIdInput').value;
+    const gamesList = document.getElementById('gamesList');
+    gamesList.innerHTML = '<li>Carregando...</li>';
+
+    try {
+      // Aqui você deve conectar a um backend que chama a Steam API
+      // Como não tem backend, vou simular dados para mostrar o estilo
+
+      // Simulação de resposta:
+      const jogos = [
+        {
+          appid: 570,
+          name: 'Dota 2',
+          img_logo_url: 'https://media.steampowered.com/steamcommunity/public/images/apps/570/5c3b3a9822cde07f770423c208ae2c692061de38.jpg',
+          playtime_forever: 1234
+        },
+        {
+          appid: 730,
+          name: 'Counter-Strike: Global Offensive',
+          img_logo_url: 'https://media.steampowered.com/steamcommunity/public/images/apps/730/9a0ee309aaaf1f43e53eaa97d9a3a802af9611ed.jpg',
+          playtime_forever: 432
+        },
+        {
+          appid: 440,
+          name: 'Team Fortress 2',
+          img_logo_url: 'https://media.steampowered.com/steamcommunity/public/images/apps/440/c5a317e19b7a9e0c2bfdbbff7393d82f6f760f17.jpg',
+          playtime_forever: 95
+        },
+      ];
+
+      gamesList.innerHTML = ''; // limpa loading
+
+      jogos.forEach(jogo => {
+        const logoUrl = `https://cdn.cloudflare.steamstatic.com/steam/apps/${jogo.appid}/capsule_184x69.jpg`;
+        const horas = Math.round(jogo.playtime_forever / 60);
+        const li = document.createElement('li');
+        li.className = 'game-item';
+        li.innerHTML = `
+          <img class="game-image" src="${logoUrl}" alt="${jogo.name}" />
+          <div class="game-info">
+            <div class="game-name">${jogo.name}</div>
+            <div class="game-hours">${horas} horas jogadas</div>
+          </div>
+        `;
+        gamesList.appendChild(li);
+      });
+
+    } catch (error) {
+      gamesList.innerHTML = '<li>Erro ao buscar jogos.</li>';
+      console.error(error);
+    }
+  }
+</script>
+
+</body>
+</html>
